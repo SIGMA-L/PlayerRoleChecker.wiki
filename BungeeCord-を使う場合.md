@@ -4,13 +4,7 @@
 
 ```
 settings:
-  moved-too-quickly-threshold: 100.0
-  filter-creative-items: true
-  moved-wrongly-threshold: 0.0625
-  player-shuffle: 0
-  late-bind: false
-  int-cache-limit: 1024
-  netty-threads: 4
+  ...
   sample-count: 12
   bungeecord: false
   ...
