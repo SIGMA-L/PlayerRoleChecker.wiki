@@ -1,6 +1,6 @@
 # APIの例 (API Examples):
 
-### UUIDでDiscord IDを取得する (Get Discord ID From UUID):
+### UUIDでDiscord IDを取得する
 
 ```
 public class example extends JavaPlugin {
@@ -18,7 +18,7 @@ public class example extends JavaPlugin {
 ```
 
 
-### カスタマイズ可能なSQL (Customizable SQL):
+### SQLの保存 / 取得を独自の物に変更する
 ```
 public class example extends JavaPlugin {
 
