@@ -1,6 +1,6 @@
 # APIの例 (API Examples):
 
-### UUIDでDiscord IDを取得する
+## UUIDでDiscord IDを取得する
 
 ```
 public class example extends JavaPlugin {
@@ -18,7 +18,7 @@ public class example extends JavaPlugin {
 ```
 
 
-### SQLの保存 / 取得を独自の物に変更する
+## SQLの保存 / 取得を独自の物に変更する
 ```
 public class example extends JavaPlugin {
 
@@ -65,6 +65,51 @@ public class example extends JavaPlugin {
         public void setConnection(Connection connection) {
 
         }
+    }
+}
+```
+
+
+## 独自のコマンドを実装する
+```
+public class example extends JavaPlugin {
+
+    @Override
+    public void onEnable() {
+        PlayerRoleCheckerAPI.getConnectorAPI()
+                .getCommandManager().register(new TestCommand());
+    }
+}
+```
+```
+public class TestCommand extends CommandMessage {
+    public TestCommand() {
+        super(null);
+    }
+
+    @Override
+    public String getCommandName() {
+        return "!test";
+    }
+
+    @Override
+    public String getPath() {
+        return null;
+    }
+
+    @Override
+    public boolean isWork(CommandData data) {
+        return true;
+    }
+
+    @Override
+    public void onMessageReceiveEvent(CommandData event) throws Exception {
+        event.getMessage().reply("Test Message!").queue();
+    }
+
+    @Override
+    public void onErrorCaught(CommandData event, Exception exception) {
+        event.getMessage().reply("Error Detected!").queue();
     }
 }
 ```
